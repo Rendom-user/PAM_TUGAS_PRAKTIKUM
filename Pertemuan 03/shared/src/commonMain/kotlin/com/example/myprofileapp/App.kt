@@ -3,6 +3,8 @@ package com.example.myprofileapp
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -18,46 +20,91 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.painterResource
 import myprofileapp.shared.generated.resources.Res
 import myprofileapp.shared.generated.resources.foto_profil
 
+data class ProfileData(
+    val name: String = "Hezkiel",
+    val bio: String = "Informatics Student | Mobile Developer Enthusiast",
+    val email: String = "hezkiel.12140118@student.itera.ac.id",
+    val phone: String = "089651482735",
+    val location: String = "Lampung, Bandar Lampung"
+)
+
+data class ProfileUiState(
+    val profile: ProfileData = ProfileData(),
+    val draft: ProfileData = ProfileData(),
+    val isEditing: Boolean = false,
+    val darkMode: Boolean = false,
+    val showContactInfo: Boolean = false
+)
+
+class ProfileViewModel : ViewModel() {
+    var uiState by mutableStateOf(ProfileUiState())
+        private set
+
+    fun edit() { uiState = uiState.copy(isEditing = true, draft = uiState.profile) }
+    fun updateDraft(profile: ProfileData) { uiState = uiState.copy(draft = profile) }
+    fun save() { uiState = uiState.copy(profile = uiState.draft, isEditing = false) }
+    fun cancel() { uiState = uiState.copy(isEditing = false, draft = uiState.profile) }
+    fun setDarkMode(enabled: Boolean) { uiState = uiState.copy(darkMode = enabled) }
+    fun toggleContactInfo() { uiState = uiState.copy(showContactInfo = !uiState.showContactInfo) }
+}
+
 @Composable
 @Preview
 fun App() {
-    MaterialTheme {
+    val model: ProfileViewModel = viewModel { ProfileViewModel() }
+    val state = model.uiState
+    MaterialTheme(colorScheme = if (state.darkMode) darkColorScheme() else lightColorScheme()) {
         // Layout 1: Column (Vertical Layout)
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .background(MaterialTheme.colorScheme.background)
-                .safeContentPadding() // Safe padding for status bars
+                .safeContentPadding()
+                .verticalScroll(rememberScrollState())
                 .padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // Custom Composable 1: ProfileHeader
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("Dark mode")
+                Spacer(Modifier.width(8.dp))
+                Switch(checked = state.darkMode, onCheckedChange = model::setDarkMode)
+            }
             ProfileHeader(
-                name = "Hezkiel",
-                bio = "Informatics Student | Mobile Developer Enthusiast",
+                name = state.profile.name,
+                bio = state.profile.bio,
                 imageRes = Res.drawable.foto_profil 
             )
             
             Spacer(modifier = Modifier.height(32.dp))
             
-            var showContactInfo by remember { mutableStateOf(false) }
-            
-            // Required component: Button
+            if (state.isEditing) {
+                ProfileEditForm(
+                    draft = state.draft,
+                    onDraftChange = model::updateDraft,
+                    onSave = model::save,
+                    onCancel = model::cancel
+                )
+            } else {
+                Button(onClick = model::edit) { Text("Edit profil") }
+            }
+
             Button(
-                onClick = { showContactInfo = !showContactInfo },
+                onClick = model::toggleContactInfo,
                 modifier = Modifier.fillMaxWidth(0.7f)
             ) {
-                Text(if (showContactInfo) "Hide Contact Info" else "Show Contact Info")
+                Text(if (state.showContactInfo) "Hide Contact Info" else "Show Contact Info")
             }
             
             Spacer(modifier = Modifier.height(24.dp))
             
             // Bonus (+10%): AnimatedVisibility
-            AnimatedVisibility(visible = showContactInfo) {
+            AnimatedVisibility(visible = state.showContactInfo) {
                 // Custom Composable 2: ProfileCard
                 ProfileCard {
                     Column(
@@ -75,12 +122,32 @@ fun App() {
                         )
                         
                         // Custom Composable 3: InfoItem
-                        InfoItem(icon = "✉️", text = "hezkiel.12140118@student.itera.ac.id")
-                        InfoItem(icon = "📞", text = "089651482735")
-                        InfoItem(icon = "📍", text = "Lampung, Bandar Lampung")
+                        InfoItem(icon = "✉️", text = state.profile.email)
+                        InfoItem(icon = "📞", text = state.profile.phone)
+                        InfoItem(icon = "📍", text = state.profile.location)
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+fun ProfileEditForm(
+    draft: ProfileData,
+    onDraftChange: (ProfileData) -> Unit,
+    onSave: () -> Unit,
+    onCancel: () -> Unit
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedTextField(value = draft.name, onValueChange = { onDraftChange(draft.copy(name = it)) }, label = { Text("Nama") })
+        OutlinedTextField(value = draft.bio, onValueChange = { onDraftChange(draft.copy(bio = it)) }, label = { Text("Bio") })
+        OutlinedTextField(value = draft.email, onValueChange = { onDraftChange(draft.copy(email = it)) }, label = { Text("Email") })
+        OutlinedTextField(value = draft.phone, onValueChange = { onDraftChange(draft.copy(phone = it)) }, label = { Text("Telepon") })
+        OutlinedTextField(value = draft.location, onValueChange = { onDraftChange(draft.copy(location = it)) }, label = { Text("Lokasi") })
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Button(onClick = onSave, enabled = draft.name.isNotBlank()) { Text("Simpan") }
+            TextButton(onClick = onCancel) { Text("Batal") }
         }
     }
 }
@@ -129,7 +196,7 @@ fun ProfileHeader(name: String, bio: String, imageRes: org.jetbrains.compose.res
         Text(
             text = bio,
             fontSize = 16.sp,
-            color = Color.Gray,
+            color = MaterialTheme.colorScheme.onBackground,
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(horizontal = 16.dp)
         )
