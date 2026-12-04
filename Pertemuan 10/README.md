@@ -34,3 +34,6 @@ Dari folder proyek, jalankan `./gradlew :composeApp:desktopTest`. Test berjalan 
 
 Laporan Gradle lokal: composeApp/build/reports/tests/desktopTest/index.html. Hasil terakhir: 11 test, 0 gagal, 100% berhasil.
 
+
+![Bukti desktopTest P10](screenshots/desktopTest-p10.png)
+
