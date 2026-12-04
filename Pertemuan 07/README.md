@@ -26,7 +26,7 @@
 
 ## Commit
 
-Akan ditautkan setelah commit implementasi dibuat.
+[Commit implementasi 5fe8dfb](https://github.com/Rendom-user/PAM_TUGAS_PRAKTIKUM/commit/5fe8dfb) — menambahkan SQLDelight Laporan/Draf, repository offline-first, sinkronisasi Ktor, serta autosave draf.
 
 ## Screenshot emulator
 
