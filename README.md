@@ -6,3 +6,4 @@ Repository ini berisi kumpulan tugas praktikum Pengembangan Aplikasi Mobile (PAM
 1. **[Tugas 1: KMP App](Pertemuan%2001/)** - My First KMP App
 2. **[Tugas 2: Kotlin Flow](Pertemuan%2002/)** - News Feed Simulator dengan Kotlin Flow
 3. **[Tugas 3: My Profile App](Pertemuan%2003/)** - Aplikasi Profil menggunakan Compose Multiplatform Layout
+4. **[Pertemuan 4: State dan MVVM](Pertemuan%2004/)** - Latihan LaporKampus
