@@ -28,3 +28,8 @@ Dari folder proyek, jalankan `./gradlew :composeApp:desktopTest`. Test berjalan 
 ## Hasil verifikasi
 
 `desktopTest`: 11 test lulus.
+
+## Screenshot emulator
+
+![Layar utama aplikasi P10](screenshots/p10-layar-utama.png)
+
