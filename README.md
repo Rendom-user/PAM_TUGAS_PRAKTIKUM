@@ -9,3 +9,4 @@ Repository ini berisi kumpulan tugas praktikum Pengembangan Aplikasi Mobile (PAM
 4. **[Pertemuan 4: State dan MVVM](Pertemuan%2004/)** - Latihan LaporKampus
 5. **[Pertemuan 5: Navigasi Antar Layar](Pertemuan%2005/)** - Latihan LaporKampus
 6. **[Pertemuan 6: Networking REST API](Pertemuan%2006/)** - Latihan LaporKampus
+7. **[Pertemuan 7: Penyimpanan Lokal](Pertemuan%2007/)** - Latihan LaporKampus
