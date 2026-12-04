@@ -10,7 +10,7 @@ Implementasi LaporKampus untuk praktikum Navigation Compose: rute bertipe, pengi
 - **1.** Menambahkan Navigation Compose dan plugin Kotlin Serialization di version catalog serta Gradle.
 - **2.** `Rute.kt` mendefinisikan lima rute serializable: `Daftar`, `Detail(id)`, `Form`, `Profil`, dan `Bantuan`. `App.kt` memakai `NavHost` dan rute bertipe, menggantikan `when` yang sebelumnya mengatur layar.
 - **3.** Diuji pada emulator Android: membuka daftar, memilih laporan ID 7, lalu menekan Back sistem. Aplikasi kembali ke daftar.
-- **4.** Serializer dibuat eksplisit per rute. Jika anotasi `@Serializable` pada satu rute dihapus, Navigation tidak dapat membuat serializer rute tersebut saat rute dipakai. Kembalikan anotasi sebelum build final.
+- **4.** Saat `@Serializable` pada rute Detail dilepas sementara, build masih lolos tetapi aplikasi force-close ketika dibuka dan Android menampilkan **Application Error: com.itera.pam.p5**. Anotasi dikembalikan sebelum build final.
 
 ## Bagian 2 — Back stack dan menu bawah
 
@@ -27,11 +27,11 @@ Implementasi LaporKampus untuk praktikum Navigation Compose: rute bertipe, pengi
 
 ## Tautan commit
 
-Commit implementasi seluruh tiga bagian: **akan diisi setelah commit dibuat**.
+Commit implementasi seluruh tiga bagian: [1dcec37](https://github.com/Rendom-user/PAM_TUGAS_PRAKTIKUM/commit/1dcec37) — implementasi kode untuk Bagian 1–3..
 
 ## Screenshot emulator
 
-![Daftar laporan LaporKampus setelah status ID 7 diperbarui](screenshot.png)
+![Daftar laporan LaporKampus pada emulator Android](screenshot.png)
 
 ## Build
 
