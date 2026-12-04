@@ -43,3 +43,8 @@ Untuk mencoba Gemini, buat key di Google AI Studio lalu tambahkan properti `GEMI
 ## Pemeriksaan lokal
 
 Build Android dan desktop dilakukan setelah implementasi. Uji Gemini nyata memerlukan key milik pengguna dan onboarding AI Studio; jangan menganggap integrasi jaringan berhasil sampai uji tersebut dijalankan.
+
+## Screenshot emulator
+
+![Layar utama Asisten LaporKampus](screenshots/p9-layar-utama.png)
+
