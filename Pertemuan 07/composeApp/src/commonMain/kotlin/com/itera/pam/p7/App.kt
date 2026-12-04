@@ -13,6 +13,7 @@ import com.itera.pam.p7.db.AppDatabase
 import com.itera.pam.p7.latihan.Handson1Screen
 import com.itera.pam.p7.latihan.Handson2Screen
 import com.itera.pam.p7.latihan.Handson3Screen
+import com.itera.pam.p7.offline.LaporKampusOfflineScreen
 import com.itera.pam.p7.ui.LaporKampusMenuList
 import com.itera.pam.p7.ui.LaporKampusScreenShell
 import com.itera.pam.p7.ui.MenuItemData
@@ -22,6 +23,7 @@ private enum class Screen(val title: String, val subtitle: String) {
     Latihan1("Latihan 1 • Preferensi", "Key-Value persisten di SQLDelight"),
     Latihan2("Latihan 2 • Repository", "CatatanRepository & Flow"),
     Latihan3("Latihan 3 • Offline Notes", "Tambah, Tampil & Hapus Catatan"),
+    LaporanOffline("LaporKampus • Offline-first", "Daftar lokal, sinkronisasi, dan draf otomatis"),
 }
 
 @Composable
@@ -37,16 +39,18 @@ fun App(database: AppDatabase) {
         when (screen) {
             Screen.Menu -> LaporKampusMenuList(
                 moduleTitle = "Pertemuan 7: Offline-First",
-                moduleSubtitle = "Hezkiel Rajani Aritonang • 123140118\nPreferensi dan catatan lokal dengan SQLDelight.",
+                moduleSubtitle = "Hezkiel Rajani Aritonang • 123140118\nPreferensi, draf, dan laporan lokal dengan SQLDelight.",
                 items = listOf(
                     MenuItemData("HANDS-ON 1", "Preferensi Sederhana", "Hitung jumlah layar dibuka lintas restart", Icons.Default.Settings) { screen = Screen.Latihan1 },
                     MenuItemData("HANDS-ON 2", "SQLDelight Repository", "Query reaktif dengan asFlow & mapToList", Icons.Default.Build) { screen = Screen.Latihan2 },
                     MenuItemData("HANDS-ON 3", "Offline Notes UI", "CRUD catatan lokal dengan LazyColumn", Icons.AutoMirrored.Filled.List) { screen = Screen.Latihan3 },
+                    MenuItemData("TUGAS", "LaporKampus Offline-first", "Database laporan dan draf otomatis", Icons.AutoMirrored.Filled.List) { screen = Screen.LaporanOffline },
                 )
             )
             Screen.Latihan1 -> Handson1Screen(database)
             Screen.Latihan2 -> Handson2Screen(database)
             Screen.Latihan3 -> Handson3Screen(database)
+            Screen.LaporanOffline -> LaporKampusOfflineScreen(database)
         }
     }
 }
