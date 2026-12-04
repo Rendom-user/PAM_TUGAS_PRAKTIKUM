@@ -29,7 +29,8 @@ Dari folder proyek, jalankan `./gradlew :composeApp:desktopTest`. Test berjalan 
 
 `desktopTest`: 11 test lulus.
 
-## Screenshot emulator
 
-![Layar utama aplikasi P10](screenshots/p10-layar-utama.png)
+## Bukti desktopTest
+
+Laporan Gradle lokal: composeApp/build/reports/tests/desktopTest/index.html. Hasil terakhir: 11 test, 0 gagal, 100% berhasil.
 
